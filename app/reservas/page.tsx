@@ -1,10 +1,12 @@
+import type React from 'react'
 import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import MesaForm from './MesaForm'
 
 export const metadata: Metadata = {
   title: 'Reservas — Imaginum Sushi Curitiba',
-  description: 'Reserve sua mesa no Imaginum Sushi em Curitiba via WhatsApp. Atendemos grupos e eventos na Vila Izabel. (41) 3082-3093.',
+  description: 'Reserve sua mesa online no Imaginum Sushi em Curitiba: escolha o dia e o horário e receba a confirmação na hora. Também pelo WhatsApp (41) 3082-3093.',
   alternates: { canonical: '/reservas' },
 }
 
@@ -12,22 +14,18 @@ export default function Reservas() {
   return (
     <>
       <Nav />
-      <main style={{paddingTop:'6rem',minHeight:'100vh'}}>
+      <main style={{paddingTop:'4.5rem',minHeight:'100vh',background:'#0d0d0d'}}>
+        <div style={{['--font-serif' as string]:'var(--font-display)'} as React.CSSProperties}>
+          <MesaForm />
+        </div>
         <section className="section">
           <div className="container" style={{maxWidth:700}}>
-            <p className="tag-pill">Reserve sua mesa</p>
-            <h1>Reservas — <em className="gold">Imaginum Sushi</em></h1>
+            <p className="tag-pill">Outras formas de reservar</p>
+            <h2>Prefere falar com a gente?</h2>
             <p style={{marginTop:'1rem',fontSize:'1.05rem'}}>
-              Para garantir sua mesa, entre em contato pelo telefone ou WhatsApp.
+              Também fazemos reservas pelo telefone e WhatsApp — ideal para grupos grandes e eventos.
               Recomendamos reservar com antecedência, especialmente nos fins de semana.
             </p>
-
-            {/* Promoção Menu Degustação — leva para a reserva online */}
-            <a href="/reserva" style={{display:'block',marginTop:'1.75rem',padding:'1.25rem 1.5rem',borderRadius:14,border:'1px solid #dca03c',background:'rgba(220,160,60,.10)',textDecoration:'none',color:'inherit'}}>
-              <span style={{display:'block',fontSize:'.75rem',letterSpacing:'.15em',textTransform:'uppercase',color:'#dca03c'}}>Promoção · segunda a quarta</span>
-              <strong style={{display:'block',fontSize:'1.25rem',marginTop:'.35rem'}}>Menu Degustação por R$ 179,90 por pessoa</strong>
-              <span style={{display:'block',marginTop:'.35rem',opacity:.85}}>Válido somente com reserva online, exceto feriados. Reserve aqui →</span>
-            </a>
 
             <div style={{display:'flex',flexDirection:'column',gap:'1.5rem',marginTop:'2.5rem'}}>
 
