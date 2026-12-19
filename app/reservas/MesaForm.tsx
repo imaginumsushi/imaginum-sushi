@@ -191,7 +191,7 @@ export default function MesaForm() {
       <header className={s.hero}>
         <p className={s.kicker}>Reserve online em 1 minuto</p>
         <h1 className={s.titulo}>Reserve sua mesa</h1>
-        <p className={s.regras} style={{ marginTop: 12 }}>Segunda a sábado · chegada das 11h30 às 22h30 · confirmação na hora</p>
+        <p className={s.regras} style={{ marginTop: 12 }}>Seg a qui: chegada até 20h · sex, sáb e feriados: até 19h30 · confirmação na hora</p>
       </header>
 
       {erroCal && (
