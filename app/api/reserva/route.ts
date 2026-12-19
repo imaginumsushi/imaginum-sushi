@@ -23,6 +23,7 @@ async function enviaGa4(body: Record<string, unknown>, data: Record<string, unkn
     data_reserva: String(data.data || ''),
     origem: utm.utm_source || '(direto)',
     campanha: utm.utm_campaign || '',
+    tipo_reserva: body.tipo === 'mesa' ? 'mesa' : 'degustacao',
     engagement_time_msec: 1,
   };
   if (sid) params.session_id = sid;
@@ -39,11 +40,12 @@ function naoConfigurado() {
   return NextResponse.json({ ok: false, erro: 'nao_configurado' }, { status: 503 });
 }
 
-// GET /api/reserva → datas, turnos, horários e vagas
-export async function GET() {
+// GET /api/reserva → datas, turnos, horários e vagas (?tipo=mesa → reserva de mesa do cardápio normal)
+export async function GET(req: NextRequest) {
   if (!API || !TOKEN) return naoConfigurado();
+  const tipo = req.nextUrl.searchParams.get('tipo') === 'mesa' ? '&tipo=mesa' : '';
   try {
-    const r = await fetch(`${API}?action=calendario&token=${encodeURIComponent(TOKEN)}`, {
+    const r = await fetch(`${API}?action=calendario${tipo}&token=${encodeURIComponent(TOKEN)}`, {
       cache: 'no-store',
       redirect: 'follow',
     });
@@ -68,6 +70,7 @@ export async function POST(req: NextRequest) {
 
   const payload = {
     token: TOKEN,
+    tipo: body.tipo === 'mesa' ? 'mesa' : '',
     data: String(body.data || ''),
     turno: String(body.turno || ''),
     chegada: String(body.chegada || ''),
