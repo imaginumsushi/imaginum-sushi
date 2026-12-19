@@ -35,6 +35,8 @@ const ERROS: Record<string, string> = {
 
 const ddmm = (ymd: string) => `${ymd.slice(8, 10)}/${ymd.slice(5, 7)}`;
 const curto = (dia: string) => dia.slice(0, 3);
+const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const nomeMes = (ym: string) => MESES[Number(ym.slice(5, 7)) - 1];
 const mascaraFone = (v: string) => {
   const d = v.replace(/\D/g, '').slice(0, 11);
   if (d.length <= 2) return d;
@@ -84,6 +86,7 @@ export default function MesaForm() {
   const [cal, setCal] = useState<Calendario | null>(null);
   const [erroCal, setErroCal] = useState('');
   const [data, setData] = useState('');
+  const [mes, setMes] = useState('');
   const [chegada, setChegada] = useState('');
   const [pessoas, setPessoas] = useState(2);
   const [nome, setNome] = useState('');
@@ -113,6 +116,9 @@ export default function MesaForm() {
   useEffect(() => { setUtm(capturaUtm()); carregar(); }, [carregar]);
 
   const dia = useMemo(() => cal?.datas.find((d) => d.data === data), [cal, data]);
+  const meses = useMemo(() => Array.from(new Set((cal?.datas || []).map((d) => d.data.slice(0, 7)))), [cal]);
+  const mesAtivo = meses.includes(mes) ? mes : meses[0] || '';
+  const datasDoMes = useMemo(() => (cal?.datas || []).filter((d) => d.data.startsWith(mesAtivo)), [cal, mesAtivo]);
   const maxPorReserva = cal?.max_pessoas_reserva ?? 20;
   const whats = cal?.whatsapp_restaurante || WHATS_PADRAO;
   const vagasHora = dia && chegada ? dia.vagas[chegada] : null;
@@ -207,8 +213,19 @@ export default function MesaForm() {
             {cal.datas.length === 0 ? (
               <p className={s.vazio}>Sem datas disponíveis no momento. Fale com a gente pelo WhatsApp.</p>
             ) : (
+              <>
+              {meses.length > 1 && (
+                <div className={s.chips} role="tablist" aria-label="Mês" style={{ marginBottom: 12 }}>
+                  {meses.map((m) => (
+                    <button key={m} type="button" role="tab" aria-selected={mesAtivo === m}
+                      className={`${s.chipHora} ${mesAtivo === m ? s.ativo : ''}`} onClick={() => setMes(m)}>
+                      {nomeMes(m)}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className={s.chips} role="listbox" aria-label="Datas">
-                {cal.datas.map((d) => (
+                {datasDoMes.map((d) => (
                   <button key={d.data} type="button" role="option" aria-selected={data === d.data}
                     className={`${s.chipData} ${data === d.data ? s.ativo : ''}`} onClick={() => escolherData(d.data)}>
                     <small>{curto(d.dia)}</small>
@@ -216,6 +233,7 @@ export default function MesaForm() {
                   </button>
                 ))}
               </div>
+              </>
             )}
           </fieldset>
 
