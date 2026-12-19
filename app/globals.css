@@ -377,3 +377,7 @@ p { color: var(--gray); line-height: 1.7; }
   .hero-actions a { white-space: normal; text-align: center; }
 }
 @media (max-width: 1150px) { .nav-links .nav-social, .nav-links .nav-divider { display: none; } }
+
+/* ===== FAQ em uma coluna no celular ===== */
+.faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; align-items: start; }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
