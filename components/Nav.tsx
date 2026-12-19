@@ -36,8 +36,11 @@ export default function Nav() {
 
         <span className="nav-divider" />
 
+        <Link href="/reservas" className="btn-mesa">
+          Reservar uma mesa
+        </Link>
         <a href="https://wa.me/554130823093" target="_blank" rel="noopener noreferrer" className="btn-reservar">
-          Reservar
+          Falar com a gente
         </a>
         <a href="https://imaginumsushi.menudino.com/" target="_blank" rel="noopener noreferrer" className="btn-peca">
           Peça Aqui
