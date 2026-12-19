@@ -66,7 +66,7 @@ export default function Home() {
           <div className="destaque-item">
             <div className="destaque-icon">🎴</div>
             <h3>Menu Degustação</h3>
-            <p>A partir de R$ 189,90/pessoa. De seg a sex no almoço — exceto feriados.</p>
+            <p>Rodízio a partir de R$ 189,90/pessoa no almoço de seg a sex. Jantar a partir de R$ 209,90 — exceto feriados.</p>
           </div>
           <div className="destaque-item">
             <div className="destaque-icon">📲</div>
