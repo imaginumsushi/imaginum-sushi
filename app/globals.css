@@ -349,3 +349,31 @@ p { color: var(--gray); line-height: 1.7; }
   .promo-secao { padding: 1.1rem; }
 }
 @keyframes promo-sobe { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ===== BOTÃO RESERVAR UMA MESA (leva para /reservas) ===== */
+.btn-mesa {
+  background: var(--gold); color: #111 !important;
+  padding: 8px 18px; border-radius: 2px;
+  font-size: 0.75rem !important; letter-spacing: 0.12em !important;
+  font-weight: 600 !important; transition: opacity 0.2s !important; white-space: nowrap;
+}
+.btn-mesa:hover { opacity: 0.88 !important; }
+.btn-reservar { white-space: nowrap; }
+.btn-hero-mesa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--gold); color: #111;
+  padding: 12px 22px; font-size: 0.75rem; letter-spacing: 0.12em;
+  text-transform: uppercase; font-weight: 600; border-radius: 2px;
+  transition: opacity 0.2s; white-space: nowrap;
+}
+.btn-hero-mesa:hover { opacity: 0.88; }
+.btn-mesa-gold { background: var(--gold); color: #111; font-weight: 600; }
+.btn-mesa-gold:hover { opacity: 0.85; }
+.btn-peca { white-space: nowrap; }
+@media (max-width: 1440px) { .nav-links { gap: 1.5rem; } }
+@media (max-width: 1200px) { .nav-links { gap: 1rem; } .btn-mesa, .btn-reservar, .btn-peca { padding: 8px 12px !important; } }
+@media (max-width: 900px) {
+  .btn-hero-mesa { padding: 13px 16px; font-size: 0.74rem; }
+  .hero-actions a { white-space: normal; text-align: center; }
+}
+@media (max-width: 1150px) { .nav-links .nav-social, .nav-links .nav-divider { display: none; } }
