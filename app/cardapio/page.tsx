@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { PromoSecao } from '@/components/PromoDegustacao'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 
@@ -288,7 +287,7 @@ export default function Cardapio() {
                   <p style={{fontSize:'0.75rem',color:'rgba(255,255,255,0.4)'}}>por pessoa</p>
                 </div>
               </div>
-              <PromoSecao texto="Reservar com preço promocional" origem="cardapio_degustacao" />
+              <a href="/reservas" className="btn btn-gold">Reservar para o Degustação</a>
             </div>
           </div>
         </section>
