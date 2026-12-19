@@ -26,11 +26,14 @@ export default function Home() {
               Rua Tabajaras, 714 — desde 2013.
             </p>
             <div className="hero-actions">
+              <Link href="/reservas" className="btn-hero-mesa">
+                Reservar uma mesa
+              </Link>
               <a href="https://imaginumsushi.menudino.com/" target="_blank" rel="noopener noreferrer" className="btn-hero-primary">
                 Peça Aqui
               </a>
               <a href="https://wa.me/554130823093" target="_blank" rel="noopener noreferrer" className="btn-hero-secondary">
-                Reservar 📲
+                Falar com a gente 📲
               </a>
               <Link href="/cardapio" className="btn-hero-ghost">Ver Cardápio</Link>
             </div>
@@ -68,7 +71,7 @@ export default function Home() {
           <div className="destaque-item">
             <div className="destaque-icon">📲</div>
             <h3>Reservas fáceis</h3>
-            <p>Reserve via WhatsApp com rapidez. Atendemos grupos e eventos especiais.</p>
+            <p>Reserve sua mesa online em 1 minuto ou fale com a gente no WhatsApp. Atendemos grupos e eventos especiais.</p>
           </div>
         </div>
       </section>
@@ -213,9 +216,12 @@ export default function Home() {
               <p className="degust-per">por pessoa</p>
             </div>
           </div>
-          <div style={{marginTop:'2rem',textAlign:'center'}}>
+          <div style={{marginTop:'2rem',display:'flex',gap:'0.75rem',justifyContent:'center',flexWrap:'wrap'}}>
+            <Link href="/reservas" className="btn btn-mesa-gold">
+              Reservar uma mesa
+            </Link>
             <a href="https://wa.me/554130823093" target="_blank" rel="noopener noreferrer" className="btn btn-green">
-              Reservar para o Degustação 📲
+              Falar com a gente 📲
             </a>
           </div>
         </div>
@@ -257,7 +263,8 @@ export default function Home() {
               </div>
               <div style={{display:'flex',gap:'0.75rem',marginTop:'2rem',flexWrap:'wrap'}}>
                 <a href="https://maps.google.com/?q=Imaginum+Sushi+Curitiba" target="_blank" rel="noopener noreferrer" className="btn btn-gold">Ver no Maps</a>
-                <a href="https://wa.me/554130823093" target="_blank" rel="noopener noreferrer" className="btn btn-green">Reservar 📲</a>
+                <Link href="/reservas" className="btn btn-mesa-gold">Reservar uma mesa</Link>
+                <a href="https://wa.me/554130823093" target="_blank" rel="noopener noreferrer" className="btn btn-green">Falar com a gente 📲</a>
               </div>
             </div>
             <div>
